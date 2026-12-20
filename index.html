@@ -4,36 +4,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GGS — Influencer Tracker</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <style>
 :root{
-  --bg:#fff;--bg2:#f5f5f5;--bg3:#ebebeb;
-  --border:#e0e0e0;--border2:#ccc;
-  --text:#111;--muted:#888;--muted2:#555;
-  --red:#d42b2b;--red-dim:#fdf0f0;--red-mid:#fad5d5;
+  --bg:#fff;--bg2:#f7f7f7;--bg3:#f1f1f1;
+  --border:#e5e5e5;--border2:#d4d4d4;
+  --text:#141414;--muted:#6e6e6e;--muted2:#4d4d4d;
+  --red:#dc2626;--red-dim:#fef2f2;--red-mid:#fecaca;
   --green:#16a34a;--green-dim:#f0fdf4;--green-mid:#bbf7d0;
-  --mono:'DM Mono',monospace;--sans:'Inter',sans-serif;--r:6px;
+  --mono:'Inter',ui-sans-serif,system-ui,sans-serif;--sans:'Inter',ui-sans-serif,system-ui,sans-serif;--r:10px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;min-height:100vh}
+body{background:var(--bg2);color:var(--text);font-family:var(--sans);font-size:14px;min-height:100vh;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 
 /* TOPBAR */
 .topbar{display:flex;align-items:center;gap:12px;padding:0 24px;height:52px;border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:0;z-index:100}
-.logo{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:var(--muted)}
+.logo img{height:22px;width:auto;display:block}
 .logo-mark{width:26px;height:26px;border-radius:4px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
-.vline{width:1px;height:20px;background:var(--border);margin:0 4px}
+.vline{width:1px;height:20px;background:var(--border2);margin:0}
 .tabs{display:flex}
 .tab{padding:0 16px;height:52px;display:flex;align-items:center;font-size:13px;font-weight:500;color:var(--muted2);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap}
 .tab:hover{color:var(--text)}
-.tab.active{color:var(--red);border-bottom-color:var(--red)}
+.tab.active{color:var(--red);border-bottom-color:var(--red);font-weight:600}
 .topbar-right{margin-left:auto;display:flex;gap:8px;align-items:center}
 
 /* BUTTONS */
-.btn{font-family:var(--sans);font-size:12px;font-weight:500;padding:7px 14px;border-radius:var(--r);border:1px solid var(--border2);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap;background:var(--bg);color:var(--muted2)}
+.btn{font-family:var(--sans);font-size:12px;font-weight:600;padding:8px 16px;border-radius:var(--r);border:1px solid var(--border2);cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s;white-space:nowrap;background:var(--bg);color:var(--muted2)}
 .btn:hover{background:var(--bg2);color:var(--text)}
 .btn-red{background:var(--red);color:#fff;border-color:var(--red)}
-.btn-red:hover{background:#b82424;border-color:#b82424;color:#fff}
+.btn-red:hover{background:#b91c1c;border-color:#b91c1c;color:#fff}
 .btn-green{background:var(--green);color:#fff;border-color:var(--green)}
 .btn-green:hover{background:#15803d;color:#fff}
 .btn-sm{padding:5px 10px;font-size:11px}
@@ -60,7 +61,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14
 .chip.active{background:var(--text);color:#fff;border-color:var(--text)}
 
 /* TABLE */
-.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r)}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--bg)}
 table{width:100%;border-collapse:collapse;min-width:860px}
 thead{background:var(--bg2)}
 th{padding:9px 14px;text-align:left;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none}
@@ -174,16 +175,32 @@ select.ctrl:focus{border-color:var(--red)}
 .toast.show{opacity:1;transform:translateY(0)}
 
 /* LOCK SCREEN */
-.lock{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center}
-.lock-box{width:100%;max-width:340px;padding:32px;border:1px solid var(--border2);border-radius:12px;text-align:center}
-.lock-logo{width:44px;height:44px;border-radius:8px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;margin:0 auto 16px}
-.lock-title{font-size:16px;font-weight:600;margin-bottom:4px}
-.lock-sub{font-size:12px;color:var(--muted);margin-bottom:20px}
-.lock-input{width:100%;font-family:var(--mono);font-size:15px;padding:10px 14px;border:1px solid var(--border2);border-radius:var(--r);outline:none;text-align:center;letter-spacing:.2em;margin-bottom:10px;transition:border .15s}
-.lock-input:focus{border-color:var(--red)}
-.lock-btn{width:100%;background:var(--red);color:#fff;border:none;border-radius:var(--r);padding:11px;font-size:13px;font-weight:600;cursor:pointer;font-family:var(--sans);transition:background .15s}
-.lock-btn:hover{background:#b82424}
-.lock-err{font-size:12px;color:var(--red);margin-top:8px;min-height:16px;font-family:var(--mono)}
+.lock{position:fixed;inset:0;background:var(--bg2);z-index:9999;display:grid;grid-template-columns:1.1fr 1fr}
+.lock-left{background:#fff;border-right:1px solid var(--border);padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+.lock-brand{display:flex;align-items:center;gap:12px}
+.lock-brand img{height:22px;width:auto}
+.lock-brand i{width:1px;height:20px;background:var(--border2)}
+.lock-brand span{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.lock-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:320px;margin-bottom:40px;list-style:none}
+.lock-icons li{display:grid;place-items:center;background:var(--bg2);border-radius:16px;padding:12px}
+.lock-icons img{width:64px;height:64px;object-fit:contain}
+.lock-hero{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:16px}
+.lock-hero b{color:var(--red);font-weight:800}
+.lock-desc{font-size:14px;line-height:1.6;color:var(--muted2);max-width:380px}
+.lock-bars{display:flex;gap:10px;max-width:420px}
+.lock-bars i{flex:1;height:4px;border-radius:4px;background:var(--red)}
+.lock-bars i:nth-child(n+4){background:var(--border2)}
+.lock-right{display:flex;align-items:center;justify-content:center;padding:32px}
+.lock-box{width:100%;max-width:340px;text-align:left}
+.lock-title{font-size:24px;font-weight:700;letter-spacing:-.025em;margin-bottom:6px}
+.lock-sub{font-size:13px;color:var(--muted2);margin-bottom:24px;line-height:1.5}
+.lock-lbl{display:block;font-size:12px;font-weight:600;margin-bottom:6px}
+.lock-input{width:100%;font-family:var(--sans);font-size:15px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;outline:none;background:var(--bg);letter-spacing:.2em;margin-bottom:14px;transition:border .15s,box-shadow .15s}
+.lock-input:focus{border-color:var(--red);box-shadow:0 0 0 3px var(--red-dim)}
+.lock-btn{width:100%;background:var(--red);color:#fff;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:600;cursor:pointer;font-family:var(--sans);transition:background .15s}
+.lock-btn:hover{background:#b91c1c}
+.lock-err{font-size:12px;color:var(--red);margin-top:10px;min-height:16px;font-weight:500}
+@media(max-width:860px){.lock{grid-template-columns:1fr}.lock-left{display:none}}
 .s-badge{display:inline-block;font-size:11px;font-family:var(--mono);font-weight:500;padding:3px 10px;border-radius:20px;white-space:nowrap}
 .s-diproses{background:#fef9c3;color:#854d0e;border:1px solid #fde047}
 .s-dikirim{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
@@ -203,20 +220,31 @@ select.ctrl:focus{border-color:var(--red)}
 
 <!-- LOCK SCREEN -->
 <div class="lock" id="lock-screen">
-  <div class="lock-box">
-    <div class="lock-logo">GGS</div>
-    <div class="lock-title">GGS Influencer Tracker</div>
-    <div class="lock-sub">Masukkan password untuk melanjutkan</div>
-    <input class="lock-input" type="password" id="lock-input" placeholder="••••••" maxlength="20"
-      onkeydown="if(event.key==='Enter')checkLock()">
-    <button class="lock-btn" onclick="checkLock()">Masuk</button>
-    <div class="lock-err" id="lock-err"></div>
-  </div>
+  <section class="lock-left">
+    <div class="lock-brand"><img src="assets/ggs-logo.svg" alt="GGS"><i></i><span>Influencer Tracker</span></div>
+    <div>
+      <ul class="lock-icons" aria-hidden="true"><li><img src="assets/icons/mouse.png" alt="" loading="lazy"></li><li><img src="assets/icons/mousepad.png" alt="" loading="lazy"></li><li><img src="assets/icons/keyboard.png" alt="" loading="lazy"></li><li><img src="assets/icons/headset.png" alt="" loading="lazy"></li><li><img src="assets/icons/monitor.png" alt="" loading="lazy"></li><li><img src="assets/icons/chair.png" alt="" loading="lazy"></li><li><img src="assets/icons/controller.png" alt="" loading="lazy"></li><li><img src="assets/icons/webcam.png" alt="" loading="lazy"></li><li><img src="assets/icons/keys.png" alt="" loading="lazy"></li></ul>
+      <div class="lock-hero">Track. <b>Seed.</b> Grow.</div>
+      <p class="lock-desc">Pantau KOL, kirim seeding, dan lihat hasil kontennya dalam satu tempat.</p>
+    </div>
+    <div class="lock-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+  <section class="lock-right">
+    <div class="lock-box">
+      <div class="lock-title">Masuk</div>
+      <div class="lock-sub">Khusus tim GGS. Masukkan password untuk melanjutkan.</div>
+      <label class="lock-lbl" for="lock-input">Kata sandi</label>
+      <input class="lock-input" type="password" id="lock-input" placeholder="••••••" maxlength="20" autofocus
+        onkeydown="if(event.key==='Enter')checkLock()">
+      <button class="lock-btn" onclick="checkLock()">Masuk</button>
+      <div class="lock-err" id="lock-err"></div>
+    </div>
+  </section>
 </div>
 
 <header class="topbar">
   <div class="logo">
-    <div class="logo-mark">GGS</div>
+    <img src="assets/ggs-logo.svg" alt="GGS">
     <div class="vline"></div>
     Influencer Tracker
   </div>
