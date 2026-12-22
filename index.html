@@ -564,13 +564,13 @@ select.ctrl:focus{border-color:var(--red)}
 
 <script>
 // ---- SUPABASE CONFIG ----
-const SB_URL='https://hwqckbnjfxvehyaatkwi.supabase.co';
-const SB_KEY='sb_publishable_C2RZaZgM4YsntZ_oQEqtMA_ajgfiL43';
+const SB_URL='https://kol-api.rakitanggs.tech';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoia29sX2FwcCIsImlzcyI6Imdncy1rb2wiLCJpYXQiOjE3OTc3NjIzMzZ9.32kICsePpuppkRlYCKZ3PBXHX_ZnYYTdSzQRl4wA9W0';
 
 async function sbFetch(path,method='GET',body=null){
   const opts={method,headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'return=representation'}};
   if(body)opts.body=JSON.stringify(body);
-  const res=await fetch(SB_URL+'/rest/v1/'+path,opts);
+  const res=await fetch(SB_URL+'/'+path,opts);
   if(!res.ok){const t=await res.text();throw new Error(t);}
   const txt=await res.text();
   return txt?JSON.parse(txt):[];
